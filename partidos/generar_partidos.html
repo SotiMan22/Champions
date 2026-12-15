@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de los 144 HTML</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="contenedor" style="margin-top: 40px;">
+    <section class="panel-clasificacion" style="text-align: center; padding: 30px;">
+        <h2>Generador de 144 HTML Individuales</h2>
+        <p style="margin: 15px 0;">Pulsa el botón, elige tu carpeta vacía <strong>partidos</strong> y se crearán los 144 archivos automáticamente.</p>
+        <button type="button" class="btn-reset" onclick="generarTodos()">Seleccionar carpeta /partidos/ y crear los 144 HTML</button>
+        <p id="estado" style="margin-top: 20px; font-weight: bold; color: #16a34a;"></p>
+    </section>
+</main>
+
+<script src="script.js"></script>
+<script>
+async function generarTodos() {
+    try {
+        const dir = await window.showDirectoryPicker({ mode: "readwrite" });
+        let n = 0;
+        for (const jObj of calendario) {
+            for (const p of jObj.partidos) {
+                const [fecha, hora, local, visitante, gl, gv] = p;
+                const nombre = `j${jObj.jornada}-${slugify(local)}-${slugify(visitante)}.html`;
+                const datos = {
+                    archivo: `partidos/${nombre}`,
+                    jornada: jObj.jornada,
+                    fase: "Fase de Liga",
+                    fecha, hora,
+                    estado: (gl !== null && gv !== null) ? "Finalizado" : "Pendiente",
+                    local, visitante,
+                    golesLocal: gl,
+                    golesVisitante: gv,
+                    goleadores: [],
+                    estadisticas: {
+                        tiros:, tirosPuerta:, posesion: ["50%", "50%"],
+                        pases:, precisionPases: ["0%", "0%"], faltas:,
+                        amarillas:, rojas:, fuerasJuego:, corners: [0, 0]
+                    }
+                };
+                const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${local} vs ${visitante} - Jornada ${jObj.jornada} | Champions League</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="cabecera">
+    <div class="contenedor">
+        <div class="logo"><div class="logo-balón">★</div><div><h1>Champions League</h1><p>Jornada ${jObj.jornada} · 2026/27</p></div></div>
+        <nav><a href="../index.html">Clasificación</a><a href="../calendario.html">← Volver al Calendario</a><a href="../goleadores.html">Goleadores</a></nav>
+    </div>
+</header>
+<main class="contenedor" style="margin-top: 25px;">
+    <script type="application/json" id="datos-partido">${JSON.stringify(datos)}<\/script>
+    <div id="vista-partido"></div>
+</main>
+<footer><div class="contenedor"><p>Champions League · Fase liga 2026/27</p></div></footer>
+<script src="../script.js"><\/script>
+</body>
+</html>`;
+                const fh = await dir.getFileHandle(nombre, { create: true });
+                const w = await fh.createWritable();
+                await w.write(html);
+                await w.close();
+                n++;
+                document.getElementById("estado").textContent = `Creados ${n} de 144 archivos...`;
+            }
+        }
+        document.getElementById("estado").textContent = `✅ ¡Listo! Ya tienes los ${n} archivos HTML dentro de /partidos/. Borra este generador y súbelo todo a GitHub.`;
+    } catch (e) {
+        alert("Ábrelo con Live Server en Chrome o Edge y elige la carpeta 'partidos'.");
+    }
+}
+</script>
+</body>
+</html>
