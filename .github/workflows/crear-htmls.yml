@@ -14,7 +14,7 @@ jobs:
 
       - name: Generar los 144 HTML desde script.js
         run: |
-          node -e '
+          cat << 'EOF' > gen.js
           const fs = require("fs");
           const code = fs.readFileSync("script.js", "utf8");
           const match = code.match(/const calendario = (\[[\s\S]*?\n\]);/);
@@ -24,6 +24,7 @@ jobs:
           const slugify = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
           fs.mkdirSync("partidos", { recursive: true });
           if (fs.existsSync("partidos/generar_partidos.html")) fs.unlinkSync("partidos/generar_partidos.html");
+          if (fs.existsSync("partidos/generarpartidos.html")) fs.unlinkSync("partidos/generarpartidos.html");
 
           let total = 0;
           for (const jObj of calendario) {
@@ -34,16 +35,25 @@ jobs:
                 archivo: `partidos/${nombre}`,
                 jornada: jObj.jornada,
                 fase: "Fase de Liga",
-                fecha, hora,
+                fecha,
+                hora,
                 estado: (gl !== null && gv !== null) ? "Finalizado" : "Pendiente",
-                local, visitante,
+                local,
+                visitante,
                 golesLocal: gl,
                 golesVisitante: gv,
                 goleadores: [],
                 estadisticas: {
-                  tiros:, tirosPuerta:, posesion: ["50%", "50%"],
-                  pases:, precisionPases: ["0%", "0%"], faltas:,
-                  amarillas:, rojas:, fuerasJuego:, corners: [0, 0]
+                  tiros:,
+                  tirosPuerta:,
+                  posesion: ["50%", "50%"],
+                  pases:,
+                  precisionPases: ["0%", "0%"],
+                  faltas:,
+                  amarillas:,
+                  rojas:,
+                  fuerasJuego:,
+                  corners: [0, 0]
                 }
               };
               const html = `<!DOCTYPE html>
@@ -74,12 +84,14 @@ jobs:
             }
           }
           console.log("Archivos HTML creados:", total);
-          '
+          EOF
+          node gen.js
+          rm gen.js
 
       - name: Guardar los 144 archivos en GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add partidos/
-          git commit -m "Generar automáticamente los 144 HTML individuales"
+          git commit -m "Generar automáticamente los 144 HTML individuales" || exit 0
           git push
