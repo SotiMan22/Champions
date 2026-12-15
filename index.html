@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Champions League - Clasificación</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="cabecera">
+    <div class="contenedor">
+        <div class="logo">
+            <div class="logo-balón">★</div>
+            <div>
+                <h1>Champions League</h1>
+                <p>Fase liga · 2026/27</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html" class="activo">Clasificación</a>
+            <a href="calendario.html">Calendario</a>
+            <a href="goleadores.html">Goleadores</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor">
+    <section class="hero">
+        <h2>Clasificación</h2>
+        <p>Clasificación actualizada automáticamente con los resultados de cada encuentro.</p>
+    </section>
+
+    <section class="info-grid">
+        <div class="info-card verde">
+            <strong>1.º – 8.º</strong>
+            <span>Clasificación directa a octavos</span>
+        </div>
+        <div class="info-card amarilla">
+            <strong>9.º – 24.º</strong>
+            <span>Play-off de acceso a octavos</span>
+        </div>
+        <div class="info-card roja">
+            <strong>25.º – 36.º</strong>
+            <span>Eliminados</span>
+        </div>
+    </section>
+
+    <section class="panel-clasificacion">
+        <div class="panel-titulo">
+            <div>
+                <h2>Tabla de clasificación</h2>
+                <p>Ordenada por puntos, diferencia de goles y goles a favor.</p>
+            </div>
+            <button type="button" class="btn-reset" onclick="borrarResultados()">
+                Recargar datos
+            </button>
+        </div>
+
+        <div class="tabla-wrapper">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th class="col-equipo">Equipo</th>
+                        <th>PJ</th>
+                        <th>G</th>
+                        <th>E</th>
+                        <th>P</th>
+                        <th>GF</th>
+                        <th>GC</th>
+                        <th>DG</th>
+                        <th>PTS</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaClasificacion"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="contenedor">
+        <p>Champions League · Fase liga 2026/27</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
