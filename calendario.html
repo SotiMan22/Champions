@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Champions League - Calendario</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="cabecera">
+    <div class="contenedor">
+        <div class="logo">
+            <div class="logo-balón">★</div>
+            <div>
+                <h1>Champions League</h1>
+                <p>Fase liga · 2026/27</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Clasificación</a>
+            <a href="calendario.html" class="activo">Calendario</a>
+            <a href="goleadores.html">Goleadores</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor">
+    <section class="hero">
+        <h2>Calendario</h2>
+        <p>Consulta todas las jornadas, estadios y accede a la ficha individual de cada partido.</p>
+    </section>
+
+    <div class="calendario-acciones">
+        <button type="button" class="btn-reset" onclick="borrarResultados()">
+            Recargar datos
+        </button>
+    </div>
+
+    <section id="calendario" class="calendario"></section>
+</main>
+
+<footer>
+    <div class="contenedor">
+        <p>Champions League · Fase liga 2026/27</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
