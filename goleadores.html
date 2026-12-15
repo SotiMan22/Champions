@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Champions League - Goleadores (Pichichi)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="cabecera">
+    <div class="contenedor">
+        <div class="logo">
+            <div class="logo-balón">★</div>
+            <div>
+                <h1>Champions League</h1>
+                <p>Fase liga · 2026/27</p>
+            </div>
+        </div>
+        <nav>
+            <a href="index.html">Clasificación</a>
+            <a href="calendario.html">Calendario</a>
+            <a href="goleadores.html" class="activo">Goleadores</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor">
+    <section class="hero">
+        <h2>Tabla de Pichichis</h2>
+        <p>Ranking actualizado automáticamente a partir de los goles registrados en cada partido.</p>
+    </section>
+
+    <section class="panel-clasificacion">
+        <div class="tabla-wrapper">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th class="col-equipo">Jugador</th>
+                        <th class="col-equipo">Equipo</th>
+                        <th>Penaltis</th>
+                        <th>GOLES</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaGoleadores"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="contenedor">
+        <p>Champions League · Fase liga 2026/27</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
